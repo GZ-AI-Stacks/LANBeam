@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="LANBeam — kostenlos: Dateien direkt im WLAN zwischen PC und Handy senden. Ohne Cloud, ohne Konto, ohne Größenlimit. Für Windows 10/11.">
+<title>LANBeam — Dateien im WLAN senden, kostenlos</title>
+<link rel="canonical" href="https://www.gz-ai-stacks.de/LANBeam/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📡%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0A0C10; --paper:#0e1118; --paper2:#11141a; --line:#262c36;
+  --ink:#e6ecf4; --ink-soft:#8a93a3; --accent:#00FFAA; --cyan:#00B4FF; --pink:#FF0080;
+  --accent-soft:#0d2a22; --warn:#ffb454; --warn-soft:#2a210d;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; font-size:1rem}
+.skip{position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden}
+.skip:focus{left:8px; top:8px; width:auto; height:auto; background:var(--paper); color:var(--ink); padding:8px 14px; z-index:100; font-weight:bold}
+a{color:var(--accent)}
+a:focus, button:focus{outline:2px solid var(--accent); outline-offset:2px}
+
+header.top{padding:14px 24px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; border-bottom:1px solid var(--line); background:var(--paper)}
+header.top .brand{display:flex; align-items:center; gap:10px; font-weight:700}
+header.top .brand a{color:var(--ink); text-decoration:none}
+.toolbar{display:flex; gap:8px}
+.toolbar button{background:var(--paper2); color:var(--ink); border:1px solid var(--line); padding:6px 12px; cursor:pointer; font-size:.85rem}
+.toolbar button:hover{border-color:var(--accent); color:var(--accent)}
+
+.hero{max-width:900px; margin:0 auto; padding:64px 24px 40px; text-align:center}
+.hero .eyebrow{color:var(--cyan); letter-spacing:2px; font-size:.8rem; text-transform:uppercase; font-weight:700}
+.hero h1{font-size:2.4rem; margin:14px 0; font-weight:800; background:linear-gradient(90deg, var(--accent), var(--cyan)); -webkit-background-clip:text; background-clip:text; color:transparent}
+.hero p.lead{color:var(--ink-soft); font-size:1.15rem; max-width:640px; margin:0 auto 28px}
+.gratis{display:inline-block; border:1px solid var(--accent); color:var(--accent); font-weight:700; letter-spacing:1px; padding:4px 14px; margin-bottom:18px; font-size:.85rem}
+.cta{display:inline-block; background:linear-gradient(90deg, var(--accent), var(--cyan)); color:#04140f; font-weight:700; padding:14px 30px; text-decoration:none; font-size:1.05rem}
+.cta:hover{filter:brightness(1.1)}
+.cta-sub{display:block; color:var(--ink-soft); font-size:.85rem; margin-top:10px}
+
+section{max-width:900px; margin:0 auto; padding:32px 24px}
+h2.section-title{color:var(--ink); font-size:1.5rem; text-align:center; margin-bottom:28px}
+
+.stats{display:flex; flex-wrap:wrap; justify-content:center; gap:18px}
+.stat{background:var(--paper); border:1px solid var(--line); padding:18px 22px; min-width:180px; text-align:center}
+.stat .v{font-size:2rem; font-weight:800; color:var(--accent)}
+.stat .l{font-weight:700}
+.stat .s{color:var(--ink-soft); font-size:.88rem}
+
+.grid{display:flex; flex-wrap:wrap; justify-content:center; gap:18px}
+.card{background:var(--paper); border:1px solid var(--line); padding:20px; flex:1 1 240px; max-width:280px}
+.card h3{margin:0 0 8px; color:var(--accent); font-size:1.05rem}
+.card p{margin:0; color:var(--ink-soft); font-size:.95rem}
+
+.steps{counter-reset:step; display:grid; gap:16px}
+.step{display:flex; gap:16px; align-items:flex-start; background:var(--paper); border:1px solid var(--line); padding:18px 20px}
+.step .num{counter-increment:step; background:var(--accent-soft); color:var(--accent); width:32px; height:32px; display:flex; align-items:center; justify-content:center; font-weight:700; flex-shrink:0}
+.step .num::before{content:counter(step)}
+.step h3{margin:0 0 4px; font-size:1rem; color:var(--ink)}
+.step p{margin:0; color:var(--ink-soft); font-size:.92rem}
+code{background:var(--paper2); border:1px solid var(--line); padding:1px 6px; font-size:.9em}
+
+.hinweis{background:var(--warn-soft); border-left:4px solid var(--warn); padding:16px 20px}
+.hinweis h3{margin:0 0 6px; color:var(--warn); font-size:1rem}
+.hinweis p{margin:6px 0; color:var(--ink)}
+
+.download{text-align:center; background:var(--paper); border:1px solid var(--accent); padding:32px 24px; box-shadow:0 0 40px rgba(0,255,170,.08)}
+.download ul{list-style:none; padding:0; margin:18px auto; max-width:420px; text-align:left}
+.download li{padding:8px 0; border-bottom:1px solid var(--line)}
+.download li:last-child{border-bottom:none}
+.download li::before{content:"✓  "; color:var(--accent); font-weight:700}
+
+.legal-note{max-width:900px; margin:0 auto; padding:0 24px 40px; color:var(--ink-soft); font-size:.85rem; text-align:center}
+
+footer{border-top:1px solid var(--line); padding:28px 24px; text-align:center; color:var(--ink-soft); font-size:.85rem}
+footer nav a{color:var(--ink-soft); margin:0 8px; text-decoration:none; display:inline-block; padding:4px 0}
+footer nav a:hover{color:var(--accent)}
+
+@media (max-width:600px){.hero h1{font-size:1.8rem} .hero{padding-top:40px}}
+@media (prefers-reduced-motion:reduce){*{transition:none !important; animation:none !important}}
+
+body.light{
+  --bg:#f4f6f9; --paper:#ffffff; --paper2:#eef1f6; --line:#dde2ea; --ink:#131722; --ink-soft:#5a6274;
+  --accent:#0a8a64; --cyan:#0f6fa8; --accent-soft:#e3f7ef; --warn:#8a5200; --warn-soft:#fdf3e2;
+}
+@media (prefers-color-scheme: light){
+  body:not(.dark):not(.light){
+    --bg:#f4f6f9; --paper:#ffffff; --paper2:#eef1f6; --line:#dde2ea; --ink:#131722; --ink-soft:#5a6274;
+    --accent:#0a8a64; --cyan:#0f6fa8; --accent-soft:#e3f7ef; --warn:#8a5200; --warn-soft:#fdf3e2;
+  }
+}
+body.light .cta{color:#fff}
+@media (prefers-color-scheme: light){ body:not(.dark):not(.light) .cta{color:#fff} }
+</style>
+</head>
+<body>
+<a href="#content" class="skip">Zum Inhalt springen</a>
+
+<header class="top" role="banner">
+  <div class="brand"><span aria-hidden="true">📡</span> <a href="https://www.gz-ai-stacks.de/">GZ-AI.-Stacks</a> &middot; LANBeam</div>
+  <div class="toolbar" role="toolbar" aria-label="Anzeigeoptionen">
+    <button type="button" id="btnTheme" aria-label="Hell oder Dunkel umschalten">🌓 Hell/Dunkel</button>
+    <button type="button" id="btnMinus" aria-label="Schrift verkleinern">A−</button>
+    <button type="button" id="btnPlus" aria-label="Schrift vergrößern">A+</button>
+  </div>
+</header>
+
+<main id="content" role="main" tabindex="-1">
+
+  <section class="hero">
+    <div class="eyebrow">Windows-Tool &middot; GZ-AI.-Stacks</div>
+    <h1>Dateien direkt im WLAN senden.</h1>
+    <span class="gratis">🎁 KOMPLETT KOSTENLOS</span>
+    <p class="lead">LANBeam schickt Dateien direkt von Gerät zu Gerät im selben WLAN – ohne Umweg über einen
+      Cloud-Server, ohne Konto, ohne Größenlimit. Andere Geräte werden automatisch erkannt, das Handy kann
+      sogar ganz ohne App über den Browser Dateien hochladen.</p>
+    <a class="cta" href="#download">Kostenlos herunterladen</a>
+    <span class="cta-sub">Für Windows 10 und 11 &middot; privat und beruflich nutzbar</span>
+  </section>
+
+  <section aria-label="Auf einen Blick">
+    <div class="stats">
+      <div class="stat"><div class="v">0</div><div class="l">Cloud-Server</div><div class="s">Direktverbindung im LAN</div></div>
+      <div class="stat"><div class="v">0</div><div class="l">Konto nötig</div><div class="s">Kein Login, keine Registrierung</div></div>
+      <div class="stat"><div class="v">0&nbsp;€</div><div class="l">Kosten</div><div class="s">Keine Testphase, kein Abo</div></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="funktionen-title">
+    <h2 class="section-title" id="funktionen-title">So einfach geht Dateitransfer im Netzwerk</h2>
+    <div class="grid">
+      <div class="card"><h3>Automatische Geräte-Erkennung</h3>
+        <p>Geräte im selben WLAN erscheinen von selbst in der Liste, sobald LANBeam läuft – kein Pairing, keine IP-Adresse eintippen.</p></div>
+      <div class="card"><h3>Direkte Übertragung</h3>
+        <p>Dateien wandern direkt zwischen den Geräten hin und her, nicht über einen fremden Server.</p></div>
+      <div class="card"><h3>Handy ohne App</h3>
+        <p>Im Browser eine Adresse aufrufen oder QR-Code scannen – Dateien vom Handy landen direkt auf dem PC, ganz ohne Installation.</p></div>
+      <div class="card"><h3>Drag &amp; Drop</h3>
+        <p>Datei einfach auf das Zielgerät ziehen und ablegen, fertig.</p></div>
+      <div class="card"><h3>Keine Cloud, keine Telemetrie</h3>
+        <p>Es werden keine Nutzerprofile erstellt und keine Daten an Dritte weitergegeben.</p></div>
+      <div class="card"><h3>Firewall in einem Schritt</h3>
+        <p>Der Setup-Assistent richtet die nötigen Firewall-Regeln auf Wunsch automatisch ein.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ablauf-title">
+    <h2 class="section-title" id="ablauf-title">So startest du</h2>
+    <div class="steps">
+      <div class="step"><span class="num" aria-hidden="true"></span>
+        <div><h3>Herunterladen und entpacken</h3><p><code>LANBeam.zip</code> herunterladen und komplett entpacken (Rechtsklick &rarr; „Alle extrahieren“).</p></div></div>
+      <div class="step"><span class="num" aria-hidden="true"></span>
+        <div><h3>Installieren</h3><p>Im entpackten Ordner <code>INSTALL.bat</code> doppelklicken. Es sind keine Administratorrechte nötig, und .NET bringt LANBeam selbst mit.</p></div></div>
+      <div class="step"><span class="num" aria-hidden="true"></span>
+        <div><h3>Einrichten</h3><p>Beim ersten Start fragt ein kleiner Assistent nach Sprache, Gerätename, Speicherort und richtet die Firewall ein (einmalige Admin-Bestätigung).</p></div></div>
+      <div class="step"><span class="num" aria-hidden="true"></span>
+        <div><h3>Senden</h3><p>Beide PCs brauchen LANBeam und dasselbe WLAN. Fürs Handy: QR-Code im Hauptfenster scannen und im Browser Dateien hochladen.</p></div></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="smartscreen-title">
+    <div class="hinweis">
+      <h3 id="smartscreen-title">Hinweis: Windows-Warnung beim ersten Start</h3>
+      <p>Windows zeigt bei Programmen kleiner Anbieter ohne kostenpflichtiges Code-Zertifikat oft die Meldung
+        <strong>„Der Computer wurde durch Windows geschützt“</strong>. Das ist bei LANBeam normal.</p>
+      <p>Klicke auf <strong>„Weitere Informationen“</strong> und dann auf <strong>„Trotzdem ausführen“</strong>.</p>
+    </div>
+  </section>
+
+  <section id="download" aria-labelledby="download-title">
+    <div class="download">
+      <h2 class="section-title" id="download-title" style="margin-bottom:6px">LANBeam herunterladen</h2>
+      <p style="color:var(--ink-soft); margin:0">Version 0.1.0 &middot; ZIP-Datei, ca. 66&nbsp;MB</p>
+      <ul>
+        <li>Kostenlos, ohne Konto, ohne Testphase</li>
+        <li>Privat und beruflich nutzbar</li>
+        <li>Weitergeben erlaubt (unverändert und kostenlos)</li>
+        <li>Windows 10 / 11, kein .NET nötig</li>
+      </ul>
+      <a class="cta" href="https://github.com/GZ-AI-Stacks/LANBeam/releases/latest/download/LANBeam.zip">⬇ LANBeam.zip herunterladen</a>
+      <span class="cta-sub">Mit dem Download gelten die <a href="EULA.html">Lizenzbestimmungen</a>. Der Download erfolgt über GitHub.</span>
+    </div>
+  </section>
+
+  <p class="legal-note">Mehr Werkzeuge von GZ-AI.-Stacks findest du auf <a href="https://www.gz-ai-stacks.de/">www.gz-ai-stacks.de</a>.</p>
+
+</main>
+
+<footer role="contentinfo">
+  <nav aria-label="Rechtliches">
+    <a href="IMPRESSUM.html">Impressum</a>
+    <a href="DATENSCHUTZ.html">Datenschutz</a>
+    <a href="EULA.html">Lizenz</a>
+    <a href="HANDBUCH.html">Handbuch</a>
+    <a href="LIZENZEN.html">Open-Source-Lizenzen</a>
+  </nav>
+  <p style="margin-top:14px">© Gerd Zimmermann GZ-AI.-Stacks &middot; LANBeam &middot; Texte mit KI-Unterstützung erstellt</p>
+</footer>
+
+<script>
+(function(){
+  var body = document.body;
+  var saved = localStorage.getItem('lanbeam-site-theme');
+  if (saved === 'light') body.classList.add('light');
+  if (saved === 'dark') body.classList.add('dark');
+  var btnTheme = document.getElementById('btnTheme');
+  function syncPressed(){ btnTheme.setAttribute('aria-pressed', body.classList.contains('light') ? 'true' : 'false'); }
+  syncPressed();
+  btnTheme.addEventListener('click', function(){
+    if (body.classList.contains('light')) { body.classList.remove('light'); body.classList.add('dark'); localStorage.setItem('lanbeam-site-theme','dark'); }
+    else { body.classList.remove('dark'); body.classList.add('light'); localStorage.setItem('lanbeam-site-theme','light'); }
+    syncPressed();
+  });
+  var size = parseFloat(localStorage.getItem('lanbeam-site-fontsize')) || 16;
+  function applySize(){ document.documentElement.style.fontSize = size + 'px'; }
+  applySize();
+  document.getElementById('btnPlus').addEventListener('click', function(){ size = Math.min(24, size + 1); applySize(); localStorage.setItem('lanbeam-site-fontsize', size); });
+  document.getElementById('btnMinus').addEventListener('click', function(){ size = Math.max(12, size - 1); applySize(); localStorage.setItem('lanbeam-site-fontsize', size); });
+})();
+</script>
+</body>
+</html>

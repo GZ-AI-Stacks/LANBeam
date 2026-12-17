@@ -1,0 +1,206 @@
+﻿<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Endbenutzer-Lizenzvertrag (EULA) für LANBeam.">
+<title>LANBeam - Lizenzvertrag (EULA)</title>
+<style>
+:root{
+  --bg:#0a0c10; --panel:#11141a; --raised:#181c24; --card:#1f242e;
+  --line:#3a4250;
+  --dim:#7a8290; --norm:#c8cfd8; --bright:#f0f4f8;
+  --accent:#00FFAA; --cyan:#00B4FF; --gold:#FFD040;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:'Segoe UI',Tahoma,system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--norm); line-height:1.7; font-size:16px}
+.skip{position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden}
+.skip:focus{left:8px; top:8px; width:auto; height:auto; background:var(--accent); color:var(--bg); padding:8px 14px; z-index:100; font-weight:bold}
+header{background:linear-gradient(180deg, #181c24 0%, #0a0c10 100%); border-bottom:1px solid var(--line); padding:24px 32px; position:sticky; top:0; z-index:10}
+header .brand{display:flex; align-items:center; gap:14px}
+header .stripe{width:4px; height:32px; background:var(--accent)}
+header h1{margin:0; font-size:26px; letter-spacing:2px; color:var(--accent); font-weight:800}
+header h1 .sub{color:var(--bright); margin-left:8px}
+header .tag{color:var(--dim); font-size:12px; margin-top:4px; font-family:Consolas,monospace}
+.layout{display:grid; grid-template-columns:260px 1fr; max-width:1200px; margin:0 auto}
+nav.toc{border-right:1px solid var(--line); padding:24px 16px; min-height:100vh; position:sticky; top:0; max-height:100vh; overflow-y:auto}
+nav.toc h2{font-size:11px; color:var(--accent); letter-spacing:2px; margin:0 0 12px; font-family:Consolas,monospace}
+nav.toc ol{list-style:none; padding:0; margin:0; counter-reset:item}
+nav.toc li{counter-increment:item; margin:0}
+nav.toc a{display:block; padding:8px 12px; color:var(--norm); text-decoration:none; border-left:3px solid transparent; font-size:13px}
+nav.toc a:hover, nav.toc a:focus{background:var(--raised); border-left-color:var(--accent); color:var(--bright); outline:none}
+nav.toc a::before{content:counter(item, decimal-leading-zero) "  "; color:var(--dim); font-family:Consolas,monospace; font-size:11px}
+main{padding:32px 48px; max-width:880px}
+h2{font-size:22px; color:var(--accent); margin-top:42px; margin-bottom:8px; letter-spacing:1px; padding-bottom:8px; border-bottom:1px solid var(--line)}
+h2:first-child{margin-top:0}
+h3{font-size:15px; color:var(--cyan); margin-top:22px; margin-bottom:6px; font-family:Consolas,monospace; letter-spacing:1px}
+p{margin:10px 0}
+a{color:var(--cyan)}
+a:focus{outline:2px solid var(--accent); outline-offset:2px}
+ul.bullets{padding-left:22px; margin:8px 0}
+ul.bullets li{margin:6px 0}
+.box{background:var(--raised); border:1px solid var(--line); padding:14px 20px; margin:14px 0}
+.box.tip{border-left:4px solid var(--accent)}
+.box.warn{border-left:4px solid #ffa500}
+.box h4{margin:0 0 6px; color:var(--norm); font-family:Consolas,monospace; font-size:12px}
+.box.tip h4{color:var(--accent)}
+.box.warn h4{color:#ffa500}
+.versal{background:var(--raised); border-top:2px solid var(--accent); border-bottom:2px solid var(--accent); padding:16px 22px; margin:18px 0; font-family:Consolas,monospace; font-size:13px}
+.versal strong{color:var(--accent); letter-spacing:1px}
+.back-link{display:inline-block; margin-top:32px; padding:8px 18px; background:var(--raised); border:1px solid var(--line); color:var(--norm); text-decoration:none; font-family:Consolas,monospace; font-size:12px}
+.back-link:hover{border-color:var(--accent); color:var(--bright)}
+footer{border-top:1px solid var(--line); padding:24px 32px; color:var(--dim); font-size:12px; text-align:center; margin-top:60px}
+@media (max-width:760px){.layout{grid-template-columns:1fr} nav.toc{border-right:none; border-bottom:1px solid var(--line); min-height:auto; position:relative} main{padding:24px}}
+@media (prefers-reduced-motion:reduce){*{transition:none !important; animation:none !important}}
+@media (prefers-contrast:more){body{color:#fff} .box{border-width:2px}}
+</style>
+</head>
+<body>
+<a href="#content" class="skip">Zum Inhalt springen</a>
+
+<header role="banner">
+  <div class="brand">
+    <div class="stripe" aria-hidden="true"></div>
+    <div>
+      <h1>LANBEAM</h1>
+      <div class="tag">Lizenzvertrag (EULA) &nbsp;&middot;&nbsp; kostenlose Software &nbsp;&middot;&nbsp; Stand 17.12.2026</div>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc" role="navigation" aria-label="Inhaltsverzeichnis">
+    <h2>VERTRAG</h2>
+    <ol>
+      <li><a href="#parteien">Parteien</a></li>
+      <li><a href="#gegenstand">Vertragsgegenstand</a></li>
+      <li><a href="#einraeumung">Lizenzeinräumung</a></li>
+      <li><a href="#nutzungsumfang">Nutzungsumfang</a></li>
+      <li><a href="#beschraenkungen">Beschränkungen</a></li>
+      <li><a href="#updates">Updates</a></li>
+      <li><a href="#urheberrecht">Urheberrecht</a></li>
+      <li><a href="#opensource">Drittsoftware</a></li>
+      <li><a href="#gewaehrleistung">Gewährleistung</a></li>
+      <li><a href="#haftung">Haftungsbeschränkung</a></li>
+      <li><a href="#datenschutz">Datenschutz</a></li>
+      <li><a href="#vertragsdauer">Vertragsdauer</a></li>
+      <li><a href="#schlussbestimmungen">Schlussbestimmungen</a></li>
+    </ol>
+  </nav>
+
+  <main id="content" role="main" tabindex="-1">
+
+    <div class="versal">
+      <strong>WICHTIG &mdash; BITTE LESEN.</strong><br>
+      Dieser Endbenutzer-Lizenzvertrag (EULA) ist ein rechtlich verbindlicher Vertrag zwischen Ihnen und dem Lizenzgeber (Anbieter siehe unten Punkt&nbsp;1). LANBeam ist <strong>kostenlos</strong>. Mit der Installation und Nutzung von LANBeam erklären Sie sich mit diesem Vertrag einverstanden. Wenn Sie nicht einverstanden sind, deinstallieren Sie die Software bitte.
+    </div>
+
+    <h2 id="parteien">1. Vertragsparteien</h2>
+    <p><strong>Lizenzgeber:</strong> Gerd Zimmermann GZ-AI.-Stacks, Görlitzer Straße 10, 91315 Höchstadt a.d. Aisch, Deutschland (im Folgenden <em>"Lizenzgeber"</em>).</p>
+    <p><strong>Lizenznehmer:</strong> Die natürliche oder juristische Person, die die Software heruntergeladen oder installiert hat (im Folgenden <em>"Sie"</em>).</p>
+
+    <h2 id="gegenstand">2. Vertragsgegenstand</h2>
+    <p>Gegenstand dieses Vertrags ist die Software <strong>LANBeam</strong> in der jeweils ausgelieferten Fassung, einschließlich der dazugehörigen Dokumentation (im Folgenden <em>"Software"</em>).</p>
+    <p>Die Software dient der Übertragung von Dateien zwischen Geräten im selben lokalen Netzwerk (LAN/WLAN).</p>
+
+    <h2 id="einraeumung">3. Lizenzeinräumung</h2>
+    <p>Der Lizenzgeber gewährt Ihnen ein <strong>kostenloses, nicht ausschließliches, zeitlich unbegrenztes Nutzungsrecht</strong> an der Software gemäß den nachfolgenden Bestimmungen.</p>
+
+    <h3>3.1 Private und berufliche Nutzung</h3>
+    <p>Sie dürfen die Software auf <strong>beliebig vielen Geräten</strong> installieren und nutzen &mdash; <strong>privat und beruflich</strong>, also auch in Unternehmen, Vereinen, Schulen und Behörden.</p>
+
+    <h3>3.2 Keine Kosten</h3>
+    <p>Für die Nutzung fallen keine Gebühren an. Es gibt keine Testphase, keine Freischaltung und keine kostenpflichtigen Zusatzfunktionen.</p>
+
+    <h2 id="nutzungsumfang">4. Nutzungsumfang</h2>
+    <p>Sie dürfen:</p>
+    <ul class="bullets">
+      <li>Die Software auf Ihren Geräten installieren und bestimmungsgemäß verwenden.</li>
+      <li>Eine angemessene Anzahl von Sicherungskopien anfertigen.</li>
+      <li>Die Software <strong>unverändert und kostenlos</strong> an andere weitergeben, zusammen mit diesen Lizenzbestimmungen und den übrigen Rechtstexten.</li>
+    </ul>
+
+    <h2 id="beschraenkungen">5. Beschränkungen</h2>
+    <p>Sie dürfen <strong>nicht</strong>:</p>
+    <ul class="bullets">
+      <li>Die Software dekompilieren, disassemblieren, reverse engineeren oder anderweitig versuchen, den Quellcode zu rekonstruieren, außer soweit dies durch zwingende gesetzliche Vorschriften (z.&thinsp;B. §69e UrhG zur Herstellung von Interoperabilität) erlaubt ist.</li>
+      <li>Die Software verkaufen, vermieten, verleasen oder sonst gegen Entgelt weitergeben oder als Software-as-a-Service anbieten.</li>
+      <li>Die Software in Bestandteile zerlegen und nur Teile davon weitergeben.</li>
+      <li>Schutzvermerke, Urheberrechtshinweise oder Markenzeichen entfernen oder verändern.</li>
+      <li>Die Software für rechtswidrige Zwecke einsetzen (insbesondere zur Verbreitung urheberrechtlich geschützten Materials ohne entsprechende Rechte).</li>
+    </ul>
+
+    <h2 id="updates">6. Updates und Folgeversionen</h2>
+    <p>Neue Versionen werden, soweit veröffentlicht, kostenlos auf <a href="https://www.gz-ai-stacks.de/LANBeam/">www.gz-ai-stacks.de/LANBeam</a> bereitgestellt.</p>
+    <p>Es besteht kein Anspruch auf die Bereitstellung von Updates.</p>
+
+    <h2 id="urheberrecht">7. Urheberrecht und Eigentum</h2>
+    <p>Die Software ist urheberrechtlich geschützt. Sämtliche Rechte, Eigentumsrechte und geistigen Eigentumsrechte an der Software verbleiben beim Lizenzgeber.</p>
+    <p>Dieser Vertrag überträgt keine Eigentumsrechte an der Software, sondern räumt lediglich Nutzungsrechte ein.</p>
+
+    <h2 id="opensource">8. Verwendete Drittsoftware</h2>
+    <p>LANBeam verwendet die folgenden Open-Source-Komponenten:</p>
+    <ul class="bullets">
+      <li><strong>QRCoder</strong> &mdash; Lizenziert unter der MIT-Lizenz.</li>
+      <li><strong>.NET 8 Runtime</strong> &mdash; Lizenziert unter der MIT-Lizenz.</li>
+    </ul>
+    <p>Die jeweiligen Lizenztexte und Copyright-Hinweise finden Sie in <a href="LIZENZEN.html">LIZENZEN.html</a>.</p>
+
+    <h2 id="gewaehrleistung">9. Gewährleistung</h2>
+
+    <p>Die Software wird <strong>unentgeltlich</strong> überlassen. Der Lizenzgeber haftet für Sach- und Rechtsmängel daher nur, wenn er einen Mangel arglistig verschweigt (§§&nbsp;523, 524 BGB).</p>
+    <p>Fehlermeldungen und Verbesserungsvorschläge sind trotzdem willkommen &mdash; Kontakt siehe Impressum.</p>
+
+    <h2 id="haftung">10. Haftungsbeschränkung</h2>
+
+    <div class="box warn">
+      <h4>BITTE BEACHTEN</h4>
+      <p>LANBeam ist eine Datentransfer-Software. Verwenden Sie sie nicht ohne Sicherung der Original-Dateien für geschäftskritische Datenübertragungen.</p>
+    </div>
+
+    <p>Der Lizenzgeber haftet uneingeschränkt für:</p>
+    <ul class="bullets">
+      <li>Vorsatz und grobe Fahrlässigkeit.</li>
+      <li>Verletzung von Leben, Körper oder Gesundheit.</li>
+      <li>Ansprüche aus dem Produkthaftungsgesetz.</li>
+      <li>Ansprüche wegen arglistig verschwiegener Mängel oder ausdrücklicher Garantien.</li>
+    </ul>
+
+    <p>Da die Software unentgeltlich überlassen wird, ist die Haftung für <strong>leichte Fahrlässigkeit ausgeschlossen</strong> (§&nbsp;521 BGB), soweit nicht Leben, Körper oder Gesundheit betroffen sind.</p>
+
+    <h2 id="datenschutz">11. Datenschutz</h2>
+    <p>Die Verarbeitung personenbezogener Daten richtet sich nach unserer <a href="DATENSCHUTZ.html">Datenschutzerklärung</a>. LANBeam ist eine lokale Software ohne Cloud-Anbindung und ohne Telemetrie.</p>
+
+    <h2 id="vertragsdauer">12. Vertragsdauer und Beendigung</h2>
+    <p>Dieser Vertrag läuft auf unbestimmte Zeit. Sie können ihn jederzeit beenden, indem Sie die Software deinstallieren und alle Kopien löschen.</p>
+    <p>Der Lizenzgeber kann den Vertrag fristlos kündigen, wenn Sie wesentliche Pflichten dieses Vertrags verletzen, insbesondere unter Punkt 5 (Beschränkungen).</p>
+
+    <h2 id="schlussbestimmungen">13. Schlussbestimmungen</h2>
+
+    <h3>13.1 Anwendbares Recht</h3>
+    <p>Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss des UN-Kaufrechts.</p>
+
+    <h3>13.2 Gerichtsstand</h3>
+    <p>Soweit Sie Kaufmann, juristische Person des öffentlichen Rechts oder öffentlich-rechtliches Sondervermögen sind, ist Gerichtsstand für alle Streitigkeiten aus diesem Vertrag der Sitz des Lizenzgebers in 91315 Höchstadt a.d. Aisch. Im Übrigen gelten die gesetzlichen Vorschriften.</p>
+
+    <h3>13.3 Salvatorische Klausel</h3>
+    <p>Sollten einzelne Bestimmungen dieses Vertrags ganz oder teilweise unwirksam sein, bleibt die Wirksamkeit der übrigen Bestimmungen unberührt.</p>
+
+    <h3>13.4 Schriftform</h3>
+    <p>Änderungen und Ergänzungen dieses Vertrags bedürfen der Textform.</p>
+
+    <h3>13.5 Sprache</h3>
+    <p>Vertragssprache ist Deutsch. Bei Übersetzungen in andere Sprachen ist im Streitfall die deutsche Fassung maßgeblich.</p>
+
+    <a href="HANDBUCH.html" class="back-link">&larr; ZURÜCK ZUM HANDBUCH</a>
+
+  </main>
+</div>
+
+<footer role="contentinfo">
+  &copy; 2026 Gerd Zimmermann GZ-AI.-Stacks &nbsp;&middot;&nbsp; EULA Stand 17.12.2026
+</footer>
+
+</body>
+</html>
